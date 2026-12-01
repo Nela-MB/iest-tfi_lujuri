@@ -28,7 +28,7 @@
 
 ## Datos, fotos y API
 
-- [ ] **T5. `src/lib/admin.js`** (R7 a R12, R18 a R21, R24).
+- [x] **T5. `src/lib/admin.js`** (R7 a R12, R18 a R21, R24).
   - Listo cuando: lista todas las prendas con sus variantes, crea y actualiza prendas, activa y desactiva, crea y actualiza variantes y quita variantes (borra si nunca se pidió; si no, deja el stock en 0). Todo con parámetros. Probado a mano con una prenda de prueba.
   - Commit: `crea el modulo sql del panel de administracion`
 
