@@ -36,7 +36,7 @@
   - Listo cuando: sube una foto y devuelve su dirección, borra una foto, arma un nombre de archivo seguro generado en el servidor y no usa nunca el nombre que manda el navegador.
   - Commit: `agrega la subida de fotos con vercel blob`
 
-- [ ] **T7. API de acceso** (`api/admin/login` y `logout`) (R2 a R5, R27).
+- [x] **T7. API de acceso** (`api/admin/login` y `logout`) (R2 a R5, R27).
   - Listo cuando: clave correcta crea la cookie y clave incorrecta responde el mensaje del requisito tras 1 segundo; sin variables responde «El acceso no está disponible por ahora»; cerrar sesión borra la cookie.
   - Commit: `crea el acceso y cierre de sesion del panel`
 
