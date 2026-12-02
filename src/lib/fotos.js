@@ -98,6 +98,11 @@ export async function subirFoto(archivo, tipo) {
   }
 
   const bytes = new Uint8Array(await archivo.arrayBuffer());
+
+  if (bytes.length === 0 || bytes.length > 4 * 1024 * 1024) {
+    throw new Error("La foto esta vacia o supera el tamano permitido.");
+  }
+
   const tipoReal = detectarTipoPorContenido(bytes);
 
   if (tipoReal !== tipo) {
