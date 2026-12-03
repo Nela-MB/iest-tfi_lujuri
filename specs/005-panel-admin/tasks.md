@@ -40,7 +40,7 @@
   - Listo cuando: clave correcta crea la cookie y clave incorrecta responde el mensaje del requisito tras 1 segundo; sin variables responde «El acceso no está disponible por ahora»; cerrar sesión borra la cookie.
   - Commit: `crea el acceso y cierre de sesion del panel`
 
-- [ ] **T8. API de prendas y variantes** (R6, R8, R10 a R15, R18 a R22).
+- [x] **T8. API de prendas y variantes** (R6, R8, R10 a R15, R18 a R22).
   - Listo cuando: cada ruta responde 401 sin sesión; valida en el servidor; si falla la foto no se guarda la prenda; los errores son amables; se probó con `curl` sin sesión y desde la pantalla.
   - Commit: `crea la api de prendas y variantes del panel`
 
