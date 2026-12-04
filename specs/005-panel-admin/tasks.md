@@ -46,7 +46,7 @@
 
 ## Pantallas
 
-- [ ] **T9. Login y estructura de `/admin`** (R1, R3, R5, R25, R26).
+- [x] **T9. Login y estructura de `/admin`** (R1, R3, R5, R25, R26).
   - Listo cuando: sin sesión todo `/admin` lleva al login; tras ingresar se ve el panel; «Cerrar sesión» funciona; las páginas llevan `noindex` y no hay enlace desde el menú público.
   - Commit: `crea el login y el layout del panel`
 
