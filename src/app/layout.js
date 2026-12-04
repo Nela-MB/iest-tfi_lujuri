@@ -1,6 +1,7 @@
 import { Sacramento, Cormorant_Garamond, Montserrat } from "next/font/google";
 import "./globals.css";
 import Encabezado from "../components/Encabezado.js";
+import MarcoPublico from "../components/MarcoPublico.js";
 import PieDePagina from "../components/PieDePagina.js";
 import { PedidoProvider } from "../context/PedidoContext.js";
 
@@ -19,9 +20,9 @@ export default function RootLayout({ children }) {
     <html lang="es" className={`${sacramento.variable} ${cormorant.variable} ${montserrat.variable}`}>
       <body>
         <PedidoProvider>
-          <Encabezado />
-          {children}
-          <PieDePagina />
+          <MarcoPublico encabezado={<Encabezado />} pie={<PieDePagina />}>
+            {children}
+          </MarcoPublico>
         </PedidoProvider>
       </body>
     </html>

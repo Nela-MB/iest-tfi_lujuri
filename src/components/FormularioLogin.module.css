@@ -1,0 +1,50 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(100%, 28rem);
+}
+
+.etiqueta {
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+}
+
+.campo {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+.campo:focus-visible {
+  border-color: var(--color-principal);
+}
+
+.boton {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: var(--radio-borde);
+  background: var(--color-principal);
+  color: var(--color-blanco);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radio-borde);
+  background: var(--color-rosa-suave);
+  color: var(--color-texto);
+}

@@ -1,0 +1,36 @@
+.panel {
+  min-height: 100vh;
+  background: var(--color-fondo);
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-acento);
+  background: var(--color-blanco);
+}
+
+.marca {
+  color: var(--color-principal);
+  font-family: var(--fuente-marca);
+  font-size: 2rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem;
+}
+
+.contenido {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
