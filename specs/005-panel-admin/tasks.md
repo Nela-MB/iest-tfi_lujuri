@@ -50,7 +50,7 @@
   - Listo cuando: sin sesión todo `/admin` lleva al login; tras ingresar se ve el panel; «Cerrar sesión» funciona; las páginas llevan `noindex` y no hay enlace desde el menú público.
   - Commit: `crea el login y el layout del panel`
 
-- [ ] **T10. Lista de prendas** (R7, R11, R23).
+- [x] **T10. Lista de prendas** (R7, R11, R23, R26).
   - Listo cuando: muestra todas las prendas con foto, categoría, precio, stock y estado; permite activar y desactivar con confirmación; se ve bien en 360 px.
   - Commit: `crea la lista de prendas del panel`
 
