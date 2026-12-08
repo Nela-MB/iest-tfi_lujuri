@@ -1,0 +1,30 @@
+.pagina {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pagina h1 {
+  margin: 0;
+}
+
+.volver {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-self: start;
+}
+
+.aviso {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radio-borde);
+  background: var(--color-rosa-suave);
+}
+
+.pendiente {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  background: var(--color-blanco);
+}

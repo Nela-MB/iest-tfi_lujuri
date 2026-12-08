@@ -1,0 +1,135 @@
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.campo {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.campo > label {
+  font-weight: 600;
+}
+
+.campo input:not([type="checkbox"]),
+.campo input[type="file"],
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.campo input[type="file"] {
+  padding: 0.35rem;
+}
+
+.campo input[aria-invalid="true"],
+.campo select[aria-invalid="true"],
+.campo textarea[aria-invalid="true"] {
+  border-color: var(--color-principal);
+}
+
+.ayuda,
+.errorCampo,
+.vistaPrevia p {
+  margin: 0;
+}
+
+.ayuda {
+  color: var(--color-texto-apoyo);
+}
+
+.errorCampo,
+.errorGeneral {
+  color: var(--color-texto);
+}
+
+.opciones {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  background: var(--color-blanco);
+}
+
+.opciones legend {
+  padding: 0 0.35rem;
+  font-weight: 600;
+}
+
+.casilla {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.casilla input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-principal);
+}
+
+.vistaPrevia {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.vistaPrevia img {
+  display: block;
+  width: min(100%, 22rem);
+  max-height: 22rem;
+  border-radius: var(--radio-borde);
+  background: var(--color-rosa-suave);
+  object-fit: contain;
+}
+
+.errorGeneral,
+.exito {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radio-borde);
+}
+
+.errorGeneral {
+  background: var(--color-rosa-suave);
+}
+
+.exito {
+  background: var(--color-celeste-suave);
+  color: var(--color-texto);
+}
+
+.boton {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-principal);
+  border-radius: var(--radio-borde);
+  background: var(--color-principal);
+  color: var(--color-blanco);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
