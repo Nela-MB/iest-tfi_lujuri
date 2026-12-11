@@ -41,6 +41,7 @@ export async function POST(request) {
     claveIngresada.length === 0 ||
     claveIngresada.length > 200
   ) {
+    await esperar(1000);
     return NextResponse.json(
       { error: "La clave no es correcta" },
       { status: 401 }

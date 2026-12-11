@@ -136,16 +136,31 @@ describe("API de acceso del panel", () => {
       ["ausente", {}],
       ["de otro tipo", { clave: 123 }],
       ["de mas de 200 caracteres", { clave: "x".repeat(201) }],
-    ])("responde 401 sin cookie si la clave esta %s", async (_caso, cuerpo) => {
-      const response = await login(crearRequest(cuerpo));
+    ])(
+      "responde 401 sin cookie y luego de esperar un segundo si la clave esta %s",
+      async (_caso, cuerpo) => {
+        vi.useFakeTimers();
 
-      expect(response.status).toBe(401);
-      await esperarRespuestaSinSecretos(response);
-      expect(await response.json()).toEqual({
-        error: "La clave no es correcta",
-      });
-      expect(obtenerCookie(response)).toBe("");
-    });
+        let respondio = false;
+        const promesa = login(crearRequest(cuerpo)).then((response) => {
+          respondio = true;
+          return response;
+        });
+
+        await vi.advanceTimersByTimeAsync(999);
+        expect(respondio).toBe(false);
+
+        await vi.advanceTimersByTimeAsync(1);
+        const response = await promesa;
+
+        expect(response.status).toBe(401);
+        await esperarRespuestaSinSecretos(response);
+        expect(await response.json()).toEqual({
+          error: "La clave no es correcta",
+        });
+        expect(obtenerCookie(response)).toBe("");
+      }
+    );
 
     it("responde 400 con un mensaje amable si el cuerpo no es JSON valido", async () => {
       const request = {

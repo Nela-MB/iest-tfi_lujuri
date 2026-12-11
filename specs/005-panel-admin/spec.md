@@ -37,7 +37,7 @@ Datos: tablas `productos` y `variantes` (`docs/05-DATOS.md`); **no hace falta cr
 | R3 | Si la clave es incorrecta, entonces el sistema deberá responder «La clave no es correcta», esperar 1 segundo antes de responder y no revelar ningún otro dato | Seguridad |
 | R4 | Si faltan las variables `ADMIN_CLAVE` o `ADMIN_SECRETO`, entonces el sistema no deberá crear sesión y deberá responder «El acceso no está disponible por ahora» | Seguridad |
 | R5 | Cuando la dueña toca «Cerrar sesión», el sistema deberá borrar la cookie y llevarla a `/admin/login` | RF15 |
-| R6 | El sistema deberá comprobar la sesión **en el servidor** en cada ruta de `/api/admin/` y responder 401 si no es válida, aunque la pantalla ya haya controlado el acceso | Seguridad |
+| R6 | El sistema deberá comprobar la sesión **en el servidor** en cada ruta de `/api/admin/`, excepto login y logout, que no pueden exigir una sesión previa, y responder 401 si no es válida, aunque la pantalla ya haya controlado el acceso | Seguridad |
 
 ### Prendas
 
