@@ -54,7 +54,7 @@
   - Listo cuando: muestra todas las prendas con foto, categoría, precio, stock y estado; permite activar y desactivar con confirmación; se ve bien en 360 px.
   - Commit: `crea la lista de prendas del panel`
 
-- [ ] **T11. Formulario de prenda y editor de variantes** (R8, R10, R13, R18 a R21, R26).
+- [x] **T11. Formulario de prenda y editor de variantes** (R8, R10, R13, R18 a R21, R26).
   - Listo cuando: se crea y edita una prenda con foto y vista previa; se agregan, editan y quitan talles y colores; los errores aparecen junto al campo; se usa con teclado y en el celular.
   - Commit: `crea el formulario de prenda y el editor de variantes`
 
