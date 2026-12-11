@@ -133,3 +133,24 @@
   cursor: not-allowed;
   opacity: 0.7;
 }
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cancelar {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  font-weight: 600;
+  text-decoration: none;
+}

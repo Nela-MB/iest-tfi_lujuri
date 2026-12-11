@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { revisarFotoEnNavegador } from "../lib/formularioprenda.js";
 import { rutaImagen } from "../lib/imagen.js";
@@ -27,6 +28,16 @@ export default function FormularioPrenda({ prenda = null }) {
   const [error, setError] = useState("");
   const [exito, setExito] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const referenciaExito = useRef(null);
+
+  useEffect(() => {
+    if (exito) {
+      referenciaExito.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [exito]);
 
   useEffect(() => {
     if (!archivo) {
@@ -147,11 +158,7 @@ export default function FormularioPrenda({ prenda = null }) {
         delete erroresServidor.tipo;
         delete erroresServidor.tamano;
         setErrores(erroresServidor);
-        setError(
-          typeof respuestaDatos.error === "string"
-            ? respuestaDatos.error
-            : "No pudimos guardar la prenda, probá de nuevo."
-        );
+        setError("No pudimos guardar la prenda, probá de nuevo.");
         return;
       }
 
@@ -161,11 +168,11 @@ export default function FormularioPrenda({ prenda = null }) {
           setError("La prenda se guardó, pero no pudimos abrirla.");
           return;
         }
-        router.push(`/admin/prenda/${idCreado}`);
+        router.push(`/admin/prenda/${idCreado}?creada=1`);
         return;
       }
 
-      setExito("Guardaste los cambios de la prenda.");
+      setExito("Cambios guardados");
       router.refresh();
     } catch {
       setError("No pudimos guardar la prenda, probá de nuevo.");
@@ -192,6 +199,16 @@ export default function FormularioPrenda({ prenda = null }) {
       onSubmit={guardar}
       aria-busy={enviando}
     >
+      {exito ? (
+        <p
+          className={estilos.exito}
+          ref={referenciaExito}
+          role="status"
+        >
+          {exito}
+        </p>
+      ) : null}
+
       <div className={estilos.campo}>
         <label htmlFor="nombre-prenda">Nombre</label>
         <input
@@ -336,12 +353,6 @@ export default function FormularioPrenda({ prenda = null }) {
           {error}
         </p>
       ) : null}
-      {exito ? (
-        <p className={estilos.exito} role="status">
-          {exito}
-        </p>
-      ) : null}
-
       <button className={estilos.boton} disabled={enviando} type="submit">
         {enviando
           ? "Guardando..."
@@ -349,6 +360,15 @@ export default function FormularioPrenda({ prenda = null }) {
             ? "Guardar cambios"
             : "Crear prenda"}
       </button>
+
+      <div className={estilos.acciones}>
+        <Link className={estilos.cancelar} href="/admin">
+          Cancelar
+        </Link>
+        <Link className={estilos.cancelar} href="/admin">
+          Volver a las prendas
+        </Link>
+      </div>
     </form>
   );
 }

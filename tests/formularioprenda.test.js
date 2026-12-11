@@ -1,5 +1,42 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { revisarFotoEnNavegador } from "../src/lib/formularioprenda.js";
+
+describe("FormularioPrenda", () => {
+  const ruta = path.resolve("src/components/FormularioPrenda.js");
+  const codigo = fs.readFileSync(ruta, "utf8");
+  const rutaCss = path.resolve("src/components/FormularioPrenda.module.css");
+  const css = fs.readFileSync(rutaCss, "utf8");
+
+  it("muestra en modo edición el aviso exacto y lo lleva a la vista", () => {
+    expect(codigo).toContain('setExito("Cambios guardados")');
+    expect(codigo).toContain('role="status"');
+    expect(codigo).toContain("scrollIntoView");
+  });
+
+  it("muestra fallos con un rol de alerta sin detalles técnicos", () => {
+    expect(codigo).toContain('role="alert"');
+    expect(codigo).toContain(
+      "No pudimos guardar la prenda, probá de nuevo."
+    );
+  });
+
+  it("deshabilita el guardado y cambia el texto mientras envia", () => {
+    expect(codigo).toContain("disabled={enviando}");
+    expect(codigo).toContain('"Guardando..."');
+  });
+
+  it("incluye los enlaces de regreso y cancelar con 44 px", () => {
+    expect(codigo).toContain('href="/admin"');
+    expect(codigo).toContain("Volver a las prendas");
+    expect(codigo).toContain("Cancelar");
+    expect(codigo).toContain("estilos.acciones");
+    expect(codigo).toContain("estilos.cancelar");
+    expect(css).toMatch(/\.acciones\s*{/);
+    expect(css).toMatch(/\.cancelar\s*{[^}]*min-height:\s*44px/s);
+  });
+});
 
 describe("revisarFotoEnNavegador", () => {
   it.each([

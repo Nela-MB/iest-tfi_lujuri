@@ -1,0 +1,151 @@
+.editor {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.editor h2,
+.editor h3,
+.editor p {
+  margin: 0;
+}
+
+.lista {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila,
+.formularioNueva,
+.sinVariantes,
+.confirmacion {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  background: var(--color-blanco);
+}
+
+.formularioFila {
+  display: grid;
+  gap: 1rem;
+}
+
+.campo {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--color-principal);
+}
+
+.campo p,
+.errorGeneral,
+.errorFila {
+  color: var(--color-texto);
+}
+
+.sinVariantes,
+.confirmacion,
+.errorGeneral {
+  background: var(--color-rosa-suave);
+}
+
+.exito {
+  padding: 0.75rem;
+  border-radius: var(--radio-borde);
+  background: var(--color-celeste-suave);
+  color: var(--color-texto);
+}
+
+.errorGeneral,
+.exito,
+.errorFila {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radio-borde);
+}
+
+.errorFila {
+  background: var(--color-rosa-suave);
+}
+
+.sinStock {
+  color: var(--color-texto);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.boton,
+.botonSecundario {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-principal);
+  border-radius: var(--radio-borde);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton {
+  background: var(--color-principal);
+  color: var(--color-blanco);
+}
+
+.botonSecundario {
+  background: var(--color-blanco);
+  color: var(--color-texto);
+}
+
+.boton:disabled,
+.botonSecundario:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (min-width: 48rem) {
+  .formularioFila {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .acciones {
+    grid-column: 1 / -1;
+  }
+
+  .formularioNueva {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .formularioNueva h3,
+  .formularioNueva > button {
+    grid-column: 1 / -1;
+  }
+}

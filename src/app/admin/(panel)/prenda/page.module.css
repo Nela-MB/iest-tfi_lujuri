@@ -28,3 +28,10 @@
   border-radius: var(--radio-borde);
   background: var(--color-blanco);
 }
+
+.avisoCreacion {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radio-borde);
+  background: var(--color-celeste-suave);
+}

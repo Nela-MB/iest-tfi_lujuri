@@ -12,6 +12,9 @@ export default function NuevaPrenda() {
         Volver a prendas
       </Link>
       <FormularioPrenda />
+      <p className={estilos.pendiente}>
+        Después de guardar, vas a cargar los talles, colores y stock
+      </p>
     </section>
   );
 }
