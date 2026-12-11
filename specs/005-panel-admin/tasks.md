@@ -60,7 +60,7 @@
 
 ## Cierre
 
-- [ ] **T12. Revisión de marca y seguridad.** Skill `revisar-marca` y repaso de `docs/10-SEGURIDAD.md`.
+- [x] **T12. Revisión de marca y seguridad.** Skill `revisar-marca` y repaso de `docs/10-SEGURIDAD.md`.
   - Listo cuando: no hay colores a mano, no hay secretos en el repositorio (`git grep`), ninguna ruta de `/api/admin/` responde sin sesión y las páginas del panel no se indexan.
   - Commit: `revisa marca y seguridad del panel`
 
