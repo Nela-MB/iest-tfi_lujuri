@@ -48,7 +48,7 @@ Datos: tablas `productos` y `variantes` (`docs/05-DATOS.md`); **no hace falta cr
 | R9 | El sistema deberá generar solo el código interno de la prenda según su categoría (por ejemplo `MUJ-009`), sin pedírselo a la dueña | RF15 |
 | R10 | Cuando la dueña edita una prenda, el sistema deberá permitir cambiar todos sus datos y reemplazar la foto | RF15 |
 | R11 | Cuando la dueña desactiva una prenda, el sistema deberá ocultarla del catálogo sin borrarla, y deberá poder volver a activarla | RF15 |
-| R12 | El sistema no deberá permitir borrar prendas, porque pueden estar en pedidos ya guardados | Datos |
+| R12 | Cuando la dueña solicita eliminar una prenda, el sistema deberá eliminarla junto con sus variantes solo si no existe ninguna referencia a esa prenda en `pedido_items`; si existe al menos una, deberá conservarla y ocultarla del catálogo | Datos |
 
 ### Fotos
 
@@ -79,6 +79,9 @@ Datos: tablas `productos` y `variantes` (`docs/05-DATOS.md`); **no hace falta cr
 | R25 | Las páginas de `/admin` no deberán indexarse (`noindex`) ni tener enlace desde el menú público | Seguridad |
 | R26 | El panel deberá usarse desde el celular (360 px) y con teclado: etiqueta visible en cada campo, botones de 44 × 44 px y mensajes con `role="alert"` o `role="status"` | RNF |
 | R27 | `ADMIN_CLAVE`, `ADMIN_SECRETO` y el token del almacenamiento no deberán aparecer en el repositorio ni llevar el prefijo `NEXT_PUBLIC_` | Seguridad |
+| R28 | Antes de borrar una prenda que puede eliminarse según R12, el sistema deberá exigir que la dueña escriba exactamente `ELIMINAR` y confirme; si cancela o el texto no coincide, no deberá modificar la prenda ni su foto | UX |
+| R29 | Cuando el sistema elimina una prenda que cumple R12, deberá borrar su foto solo si es un objeto guardado en Vercel Blob; nunca deberá borrar archivos de `public/media/prendas/` ni enviarlos a Blob para borrarlos | Datos |
+| R30 | Cuando la dueña solicita eliminar una prenda que aparece en `pedido_items`, el sistema deberá conservarla, dejarla oculta (`activo = FALSE`) y mostrar un mensaje amable que explique que no se puede eliminar porque ya forma parte de un pedido | Datos, UX |
 
 ## 4. Casos límite
 
@@ -91,12 +94,16 @@ Datos: tablas `productos` y `variantes` (`docs/05-DATOS.md`); **no hace falta cr
 - Cambiar la categoría de una prenda existente (el código interno no cambia).
 - Almacenamiento externo caído o variable del token ausente.
 - Variante que ya está en un pedido (R21).
+- Prenda asociada a uno o más pedidos, sin importar su estado: al intentar eliminarla, se conserva, se oculta y se informa amablemente; no se altera el historial.
+- Prenda sin pedidos cuya foto está en `public/media/prendas/`: se elimina la prenda y sus variantes, pero se conserva el archivo estático.
+- Prenda sin pedidos: cancelar la confirmación o no escribir exactamente `ELIMINAR` no modifica ningún dato ni foto.
 - Intentos repetidos de clave incorrecta (ver limitación en el plan).
 
 ## 5. Fuera de alcance
 
 - Varios usuarios, roles o registro de personas (hay una sola clave de administración).
-- Ver y administrar los **pedidos** (una futura spec 006).
+- Ver o administrar los **pedidos** (una futura spec 006), y eliminar o modificar pedidos o su historial. Solo se comprueba si una prenda aparece en ellos para decidir si puede eliminarse.
+- Eliminar prendas que ya aparecen en pedidos; en ese caso solo se ocultan del catálogo.
 - Varias fotos por prenda.
 - Recortar o achicar fotos automáticamente (se pide una foto de hasta 4 MB).
 - Importar productos desde planillas.
@@ -105,7 +112,7 @@ Datos: tablas `productos` y `variantes` (`docs/05-DATOS.md`); **no hace falta cr
 ## 6. Criterios de finalización
 
 - [ ] La tarea 0 (actualizar documentos) está hecha y aprobada **antes** del código.
-- [ ] R1 a R27 implementados o justificados como pendientes.
+- [ ] R1 a R30 implementados o justificados como pendientes.
 - [ ] Hay tests automáticos para la sesión, la comparación de clave, las validaciones, el código automático y el manejo de fotos.
 - [ ] `npm test` y `npm run build` pasan sin errores.
 - [ ] Ninguna ruta de `/api/admin/` responde datos sin sesión (probado a mano).
@@ -119,7 +126,7 @@ Datos: tablas `productos` y `variantes` (`docs/05-DATOS.md`); **no hace falta cr
 |---|---|---|---|---|
 | D1 | ¿Dónde se guardan las fotos subidas? | Vercel Blob | Guardarlas en Neon como datos binarios | Aceptada: propuesta |
 | D2 | ¿Cómo se ingresa? | Una sola clave compartida (ADMIN_CLAVE) | Usuarios con correo y contraseña | Aceptada: propuesta |
-| D3 | ¿Se pueden borrar prendas? | No, solo desactivar | Borrar solo las que nunca fueron pedidas | Aceptada: propuesta |
+| D3 | ¿Se pueden borrar prendas? | No, solo desactivar | Borrar solo las que nunca aparecieron en pedidos | Decisión: se acepta la alternativa; si ya aparece en un pedido, no se borra y se oculta |
 | D4 | ¿Límite de la foto? | 4 MB (Vercel limita los datos a una ruta a 4,5 MB) | Subida directa desde el navegador, más compleja | Aceptada: propuesta |
 | D5 | ¿Código interno de prenda? | Automático por categoría | Que la dueña lo escriba | Aceptada: propuesta |
 | D6 | ¿Ver pedidos en el panel? | No ahora; se hace en una spec 006 | Incluirlo ya | Aceptada: propuesta |

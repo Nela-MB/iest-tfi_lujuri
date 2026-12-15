@@ -23,7 +23,7 @@
 | `descripcion` | `TEXT` | Detalle de la prenda |
 | `categoria` | `VARCHAR(10)` | `mujer`, `hombre` o `ninos` |
 | `precio` | `NUMERIC(12,2)` | Por defecto `0` (marcador) |
-| `imagen` | `VARCHAR(200)` | Ruta en `public/media/prendas/` |
+| `imagen` | `VARCHAR(200)` | Ruta local en `public/media/prendas/` o dirección completa de Vercel Blob |
 | `imagen_ia` | `BOOLEAN` | `TRUE` si la foto fue generada con IA (muestra la leyenda); por defecto `FALSE` |
 | `destacado` | `BOOLEAN` | Aparece en el inicio |
 | `activo` | `BOOLEAN` | Si está visible en el catálogo |
@@ -47,6 +47,8 @@
 | `consultas` | `id`, `nombre VARCHAR(80)`, `contacto VARCHAR(120)`, `mensaje TEXT`, `creado_en TIMESTAMP` |
 
 > `precio_unitario` se copia de `productos` en el servidor al guardar el pedido, para que el historial no cambie si luego se modifica el precio.
+
+Una prenda solo se elimina junto con sus variantes si no aparece en ninguna fila de `pedido_items`. Si ya aparece en un pedido, se conserva y se oculta del catálogo (`activo = FALSE`), sin modificar el historial. Al eliminar una prenda elegible, solo se borra su foto si está guardada en Vercel Blob; las fotos locales de `public/media/prendas/` nunca se borran desde el panel.
 
 ## Esquema SQL
 
