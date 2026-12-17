@@ -4,12 +4,22 @@ import { neon } from "@neondatabase/serverless";
 
 let cliente;
 
-export function sql(textos, ...valores) {
+function obtenerCliente() {
   if (!cliente) {
     if (!process.env.DATABASE_URL) {
       throw new Error("Falta la variable de entorno DATABASE_URL");
     }
     cliente = neon(process.env.DATABASE_URL);
   }
-  return cliente(textos, ...valores);
+
+  return cliente;
+}
+
+export function sql(textos, ...valores) {
+  const conexion = obtenerCliente();
+  return conexion(textos, ...valores);
+}
+
+export function transaccion(consultas) {
+  return obtenerCliente().transaction(consultas);
 }

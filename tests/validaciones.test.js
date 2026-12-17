@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   validarBusqueda,
   validarCategoria,
+  confirmacionEliminacionValida,
   validarItemsPedido,
   validarFoto,
   validarProductoAdmin,
@@ -10,6 +11,25 @@ import {
 
 const MENSAJE_ERROR_PEDIDO =
   "Revisá los productos de tu pedido e intentá de nuevo.";
+
+describe("confirmacionEliminacionValida", () => {
+  it("acepta solo la palabra ELIMINAR exacta", () => {
+    expect(confirmacionEliminacionValida("ELIMINAR")).toBe(true);
+  });
+
+  it.each([
+    ["minusculas", "eliminar"],
+    ["mayusculas distintas", "Eliminar"],
+    ["espacio al inicio", " ELIMINAR"],
+    ["espacio al final", "ELIMINAR "],
+    ["espacios de mas", "ELI MINAR"],
+    ["texto adicional", "ELIMINAR ahora"],
+    ["valor ausente", undefined],
+    ["otro tipo", 123],
+  ])("rechaza la confirmacion con %s", (_caso, valor) => {
+    expect(confirmacionEliminacionValida(valor)).toBe(false);
+  });
+});
 
 describe("validarCategoria", () => {
   it.each(["mujer", "hombre", "ninos"])("acepta la categoria %s", (categoria) => {

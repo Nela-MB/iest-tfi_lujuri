@@ -1,5 +1,5 @@
 // Consultas SQL del panel; todos los valores se envian como parametros.
-import { sql } from "./db.js";
+import { sql, transaccion } from "./db.js";
 
 const MENSAJE_VARIANTE_DUPLICADA =
   "Ya existe una variante con ese talle y color.";
@@ -131,6 +131,53 @@ export async function cambiarEstadoProducto(id, activo) {
               imagen_ia, destacado, activo`;
 
   return filas.length > 0 ? prepararProducto(filas[0]) : null;
+}
+
+export async function eliminarProductoAdmin(id) {
+  const [productosBloqueados, productosOcultos, , productosEliminados] =
+    await transaccion((consulta) => [
+      consulta`SELECT id FROM productos WHERE id = ${id} FOR UPDATE`,
+      consulta`
+        UPDATE productos
+        SET activo = FALSE
+        WHERE id = ${id}
+          AND EXISTS (
+            SELECT 1
+            FROM pedido_items
+            WHERE producto_id = ${id}
+          )
+        RETURNING id`,
+      consulta`
+        DELETE FROM variantes
+        WHERE producto_id = ${id}
+          AND NOT EXISTS (
+            SELECT 1
+            FROM pedido_items
+            WHERE producto_id = ${id}
+          )
+        RETURNING id`,
+      consulta`
+        DELETE FROM productos
+        WHERE id = ${id}
+          AND NOT EXISTS (
+            SELECT 1
+            FROM pedido_items
+            WHERE producto_id = ${id}
+          )
+        RETURNING imagen`,
+    ]);
+
+  if (productosBloqueados.length === 0) {
+    return null;
+  }
+  if (productosEliminados.length > 0) {
+    return { eliminada: true, imagen: productosEliminados[0].imagen };
+  }
+  if (productosOcultos.length > 0) {
+    return { eliminada: false, tienePedidos: true };
+  }
+
+  return null;
 }
 
 export async function crearVariante(productoId, datos) {

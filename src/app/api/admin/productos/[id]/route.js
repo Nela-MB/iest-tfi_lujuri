@@ -2,11 +2,20 @@ import { NextResponse } from "next/server";
 import {
   actualizarProducto,
   cambiarEstadoProducto,
+  eliminarProductoAdmin,
   obtenerProductoAdmin,
 } from "../../../../../lib/admin.js";
 import { exigirSesion } from "../../../../../lib/adminsesion.js";
-import { borrarFoto, subirFoto } from "../../../../../lib/fotos.js";
-import { validarFoto, validarProductoAdmin } from "../../../../../lib/validaciones.js";
+import {
+  borrarFoto,
+  esDireccionDelAlmacen,
+  subirFoto,
+} from "../../../../../lib/fotos.js";
+import {
+  confirmacionEliminacionValida,
+  validarFoto,
+  validarProductoAdmin,
+} from "../../../../../lib/validaciones.js";
 
 const MENSAJE_ERROR_SESION =
   "Necesitás iniciar sesión para continuar.";
@@ -87,6 +96,104 @@ function responderValidacion(validacion) {
     },
     { status: 400 }
   );
+}
+
+export async function DELETE(request, contexto) {
+  try {
+    if (!(await exigirSesion())) {
+      return NextResponse.json(
+        { error: MENSAJE_ERROR_SESION },
+        { status: 401 }
+      );
+    }
+  } catch {
+    return NextResponse.json(
+      { error: MENSAJE_ERROR_SESION },
+      { status: 401 }
+    );
+  }
+
+  const parametros = await contexto.params;
+  const id = convertirId(parametros?.id);
+  if (id === null) {
+    return NextResponse.json(
+      { error: "La prenda indicada no es válida." },
+      { status: 400 }
+    );
+  }
+
+  let cuerpo;
+  try {
+    cuerpo = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "No pudimos leer la confirmación. Revisala e intentá de nuevo." },
+      { status: 400 }
+    );
+  }
+
+  if (
+    cuerpo === null ||
+    typeof cuerpo !== "object" ||
+    !confirmacionEliminacionValida(cuerpo.confirmacion)
+  ) {
+    return NextResponse.json(
+      { error: "Escribí ELIMINAR exactamente para confirmar." },
+      { status: 400 }
+    );
+  }
+
+  let resultado;
+  try {
+    resultado = await eliminarProductoAdmin(id);
+  } catch {
+    return NextResponse.json(
+      { error: "No pudimos eliminar la prenda, probá de nuevo." },
+      { status: 500 }
+    );
+  }
+
+  if (!resultado) {
+    return NextResponse.json(
+      { error: "No encontramos esa prenda." },
+      { status: 404 }
+    );
+  }
+
+  if (resultado.tienePedidos) {
+    return NextResponse.json(
+      {
+        error:
+          "Esta prenda ya forma parte de un pedido, así que no podemos eliminarla. La dejamos oculta para cuidar el historial.",
+      },
+      { status: 409 }
+    );
+  }
+
+  if (!resultado.eliminada) {
+    return NextResponse.json(
+      { error: "No encontramos esa prenda." },
+      { status: 404 }
+    );
+  }
+
+  if (esDireccionDelAlmacen(resultado.imagen)) {
+    try {
+      await borrarFoto(resultado.imagen);
+    } catch {
+      return NextResponse.json(
+        {
+          error:
+            "La prenda se eliminó, pero no pudimos borrar su foto. Probá de nuevo más tarde.",
+        },
+        { status: 500 }
+      );
+    }
+  }
+
+  return NextResponse.json({
+    mensaje: "La prenda se eliminó correctamente.",
+  });
 }
 
 export async function PATCH(request, contexto) {

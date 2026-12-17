@@ -22,8 +22,19 @@ describe("FormularioPrenda", () => {
     );
   });
 
+  it("permite confirmar la eliminacion escribiendo ELIMINAR", () => {
+    expect(codigo).toContain('aria-label="Confirmar eliminación de la prenda"');
+    expect(codigo).toContain("confirmacionEliminacionValida");
+    expect(codigo).toContain('role="alert"');
+    expect(codigo).toContain("DELETE");
+    expect(css).toMatch(
+      /\.botonEliminar,\s*\.cancelarEliminacion\s*{[^}]*min-height:\s*44px/s
+    );
+    expect(css).toMatch(/var\(--color-/);
+  });
+
   it("deshabilita el guardado y cambia el texto mientras envia", () => {
-    expect(codigo).toContain("disabled={enviando}");
+    expect(codigo).toContain("disabled={enviando || eliminando}");
     expect(codigo).toContain('"Guardando..."');
   });
 

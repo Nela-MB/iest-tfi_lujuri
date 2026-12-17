@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { revisarFotoEnNavegador } from "../lib/formularioprenda.js";
 import { rutaImagen } from "../lib/imagen.js";
+import { confirmacionEliminacionValida } from "../lib/validaciones.js";
 import estilos from "./FormularioPrenda.module.css";
 
 export default function FormularioPrenda({ prenda = null }) {
@@ -28,6 +29,12 @@ export default function FormularioPrenda({ prenda = null }) {
   const [error, setError] = useState("");
   const [exito, setExito] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [mostrarConfirmacionEliminar, setMostrarConfirmacionEliminar] =
+    useState(false);
+  const [textoConfirmacionEliminar, setTextoConfirmacionEliminar] =
+    useState("");
+  const [errorEliminacion, setErrorEliminacion] = useState("");
+  const [eliminando, setEliminando] = useState(false);
   const referenciaExito = useRef(null);
 
   useEffect(() => {
@@ -181,6 +188,46 @@ export default function FormularioPrenda({ prenda = null }) {
     }
   }
 
+  async function eliminarPrenda() {
+    setErrorEliminacion("");
+    if (!confirmacionEliminacionValida(textoConfirmacionEliminar)) {
+      setErrorEliminacion("Escribí ELIMINAR exactamente para confirmar.");
+      return;
+    }
+
+    setEliminando(true);
+    try {
+      const respuesta = await fetch(`/api/admin/productos/${prenda.id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          confirmacion: textoConfirmacionEliminar,
+        }),
+      });
+
+      if (respuesta.status === 401) {
+        router.push("/admin/login");
+        return;
+      }
+
+      const respuestaDatos = await respuesta.json();
+      if (!respuesta.ok) {
+        setErrorEliminacion(
+          typeof respuestaDatos.error === "string"
+            ? respuestaDatos.error
+            : "No pudimos eliminar la prenda, probá de nuevo."
+        );
+        return;
+      }
+
+      router.push("/admin");
+    } catch {
+      setErrorEliminacion("No pudimos eliminar la prenda, probá de nuevo.");
+    } finally {
+      setEliminando(false);
+    }
+  }
+
   function mostrarError(campo) {
     if (!errores[campo]) {
       return null;
@@ -197,7 +244,7 @@ export default function FormularioPrenda({ prenda = null }) {
     <form
       className={estilos.formulario}
       onSubmit={guardar}
-      aria-busy={enviando}
+      aria-busy={enviando || eliminando}
     >
       {exito ? (
         <p
@@ -353,13 +400,86 @@ export default function FormularioPrenda({ prenda = null }) {
           {error}
         </p>
       ) : null}
-      <button className={estilos.boton} disabled={enviando} type="submit">
+      <button
+        className={estilos.boton}
+        disabled={enviando || eliminando}
+        type="submit"
+      >
         {enviando
           ? "Guardando..."
           : editando
             ? "Guardar cambios"
             : "Crear prenda"}
       </button>
+
+      {editando ? (
+        <section
+          aria-labelledby="confirmar-eliminacion-titulo"
+          className={estilos.eliminacion}
+        >
+          <h2 id="confirmar-eliminacion-titulo">Eliminar prenda</h2>
+          <p>
+            Si ya forma parte de un pedido, la vamos a dejar oculta para cuidar
+            el historial.
+          </p>
+          {!mostrarConfirmacionEliminar ? (
+            <button
+              className={estilos.botonEliminar}
+              disabled={enviando || eliminando}
+              onClick={() => {
+                setErrorEliminacion("");
+                setMostrarConfirmacionEliminar(true);
+              }}
+              type="button"
+            >
+              Eliminar prenda
+            </button>
+          ) : (
+            <div className={estilos.confirmacionEliminacion}>
+              <label htmlFor="confirmacion-eliminacion">
+                Escribí ELIMINAR para confirmar
+              </label>
+              <input
+                autoComplete="off"
+                id="confirmacion-eliminacion"
+                onChange={(evento) => {
+                  setTextoConfirmacionEliminar(evento.target.value);
+                  setErrorEliminacion("");
+                }}
+                value={textoConfirmacionEliminar}
+              />
+              {errorEliminacion ? (
+                <p className={estilos.errorGeneral} role="alert">
+                  {errorEliminacion}
+                </p>
+              ) : null}
+              <div className={estilos.accionesEliminacion}>
+                <button
+                  aria-label="Confirmar eliminación de la prenda"
+                  className={estilos.botonEliminar}
+                  disabled={eliminando || enviando}
+                  onClick={eliminarPrenda}
+                  type="button"
+                >
+                  {eliminando ? "Eliminando..." : "Confirmar eliminación"}
+                </button>
+                <button
+                  className={estilos.cancelarEliminacion}
+                  disabled={eliminando}
+                  onClick={() => {
+                    setMostrarConfirmacionEliminar(false);
+                    setTextoConfirmacionEliminar("");
+                    setErrorEliminacion("");
+                  }}
+                  type="button"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      ) : null}
 
       <div className={estilos.acciones}>
         <Link className={estilos.cancelar} href="/admin">

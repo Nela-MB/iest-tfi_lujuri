@@ -186,6 +186,10 @@ export function validarFoto(datos) {
   };
 }
 
+export function confirmacionEliminacionValida(texto) {
+  return texto === "ELIMINAR";
+}
+
 function convertirPrecioAdmin(valor) {
   if (typeof valor === "number") {
     if (!Number.isFinite(valor)) {

@@ -271,6 +271,15 @@ describe("borrarFoto", () => {
     expect(del).not.toHaveBeenCalled();
   });
 
+  it.each(["vestido.jpg", "public/media/prendas/vestido.jpg"])(
+    "no envia a Blob un nombre o una ruta local: %s",
+    async (direccion) => {
+      await borrarFoto(direccion);
+
+      expect(del).not.toHaveBeenCalled();
+    }
+  );
+
   it("no borra una direccion de un almacen ajeno", async () => {
     await borrarFoto("https://sitio-ajeno.example/prendas/vestido.jpg");
 
