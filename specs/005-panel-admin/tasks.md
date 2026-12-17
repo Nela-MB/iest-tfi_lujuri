@@ -58,7 +58,7 @@
   - Listo cuando: se crea y edita una prenda con foto y vista previa; se agregan, editan y quitan talles y colores; los errores aparecen junto al campo; se usa con teclado y en el celular.
   - Commit: `crea el formulario de prenda y el editor de variantes`
 
-- [ ] **T11b. Eliminación segura de prendas** (menos de 30 minutos; R12, R28 a R30). Test primero.
+- [x] **T11b. Eliminación segura de prendas** (menos de 30 minutos; R12, R28 a R30). Test primero.
   - Listo cuando: los tests comprueban que solo se elimina una prenda nunca incluida en `pedido_items`; si ya aparece en un pedido, se conserva, se oculta y se muestra un mensaje amable; cancelar o no escribir exactamente `ELIMINAR` para una prenda elegible no modifica datos; solo se borra una foto guardada en Vercel Blob y nunca un archivo de `public/media/prendas/`.
   - Commit: `permite eliminar prendas sin pedidos de forma segura`
 
