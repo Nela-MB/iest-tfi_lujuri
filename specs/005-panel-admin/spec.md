@@ -44,7 +44,7 @@ Datos: tablas `productos` y `variantes` (`docs/05-DATOS.md`); **no hace falta cr
 | ID | Requisito | RF |
 |---|---|---|
 | R7 | Cuando la dueña abre `/admin`, el sistema deberá listar **todas** las prendas (activas e inactivas) con foto, nombre, categoría, precio, stock total y estado | RF15 |
-| R8 | Cuando la dueña crea una prenda, el sistema deberá pedir nombre (obligatorio, hasta 120 caracteres), descripción (hasta 500), categoría (`mujer`, `hombre` o `ninos`), precio (número de 0 a 9.999.999,99), foto, «foto generada con IA», «destacada» y «activa» | RF15 |
+| R8 | Cuando la dueña crea una prenda, el sistema deberá pedir nombre (obligatorio, hasta 120 caracteres), descripción (hasta 500), categoría (`mujer`, `hombre` o `ninos`), precio (número de 0 a 9.999.999,99), foto obligatoria, «foto generada con IA», «destacada» y «activa». Al editar una prenda, la foto será opcional: se conserva la foto actual si no se selecciona una nueva | RF15 |
 | R9 | El sistema deberá generar solo el código interno de la prenda según su categoría (por ejemplo `MUJ-009`), sin pedírselo a la dueña | RF15 |
 | R10 | Cuando la dueña edita una prenda, el sistema deberá permitir cambiar todos sus datos y reemplazar la foto | RF15 |
 | R11 | Cuando la dueña desactiva una prenda, el sistema deberá ocultarla del catálogo sin borrarla, y deberá poder volver a activarla | RF15 |

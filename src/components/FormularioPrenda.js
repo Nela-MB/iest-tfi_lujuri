@@ -8,6 +8,9 @@ import { rutaImagen } from "../lib/imagen.js";
 import { confirmacionEliminacionValida } from "../lib/validaciones.js";
 import estilos from "./FormularioPrenda.module.css";
 
+const MENSAJE_ERROR_FOTO =
+  "No pudimos subir la foto, probá de nuevo";
+
 export default function FormularioPrenda({ prenda = null }) {
   const router = useRouter();
   const editando = prenda !== null;
@@ -165,7 +168,13 @@ export default function FormularioPrenda({ prenda = null }) {
         delete erroresServidor.tipo;
         delete erroresServidor.tamano;
         setErrores(erroresServidor);
-        setError("No pudimos guardar la prenda, probá de nuevo.");
+        setError(
+          respuestaDatos.error === MENSAJE_ERROR_FOTO
+            ? MENSAJE_ERROR_FOTO
+            : typeof respuestaDatos.error === "string"
+            ? respuestaDatos.error
+            : "No pudimos guardar la prenda, probá de nuevo."
+        );
         return;
       }
 

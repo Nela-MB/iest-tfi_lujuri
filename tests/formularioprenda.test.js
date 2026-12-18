@@ -22,6 +22,13 @@ describe("FormularioPrenda", () => {
     );
   });
 
+  it("muestra exactamente el mensaje de fallo de subida de la foto", () => {
+    expect(codigo).toContain("respuestaDatos.error");
+    expect(codigo).toContain(
+      "No pudimos subir la foto, probá de nuevo"
+    );
+  });
+
   it("permite confirmar la eliminacion escribiendo ELIMINAR", () => {
     expect(codigo).toContain('aria-label="Confirmar eliminación de la prenda"');
     expect(codigo).toContain("confirmacionEliminacionValida");

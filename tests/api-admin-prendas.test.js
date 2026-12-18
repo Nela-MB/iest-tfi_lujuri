@@ -346,25 +346,21 @@ describe("API de prendas y variantes del panel", () => {
       expect(admin.crearProducto).not.toHaveBeenCalled();
     });
 
-    it("crea una prenda sin foto y guarda imagen null", async () => {
+    it("rechaza crear una prenda sin foto", async () => {
       const datos = datosProductoValidos();
       delete datos.foto;
       const { request } = crearRequestForm(datos);
-      admin.listarCodigos.mockResolvedValue([]);
-      generarCodigoProducto.mockReturnValue("MUJ-001");
-      admin.crearProducto.mockResolvedValue({ id: 1 });
 
       const response = await crearProducto(request);
+      const respuesta = await response.json();
 
-      expect(response.status).toBe(201);
-      expect(fotos.subirFoto).not.toHaveBeenCalled();
-      expect(admin.crearProducto).toHaveBeenCalledWith(
-        expect.objectContaining({
-          codigo: "MUJ-001",
-          imagen: null,
-          precio: 1500.5,
-        })
+      expect(response.status).toBe(400);
+      expect(respuesta.error).toBe(
+        "Revisá los datos de la prenda e intentá de nuevo."
       );
+      expect(respuesta.errores.foto).toMatch(/foto/i);
+      expect(fotos.subirFoto).not.toHaveBeenCalled();
+      expect(admin.crearProducto).not.toHaveBeenCalled();
     });
 
     it("crea con precio numerico y codigo generado, ignorando id y codigo del formulario", async () => {

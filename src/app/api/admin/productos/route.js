@@ -122,6 +122,18 @@ export async function POST(request) {
   }
 
   const archivo = obtenerArchivo(formulario);
+  if (archivo === null) {
+    return NextResponse.json(
+      {
+        error: "Revisá los datos de la prenda e intentá de nuevo.",
+        errores: {
+          foto: "Elegí una foto para la prenda.",
+        },
+      },
+      { status: 400 }
+    );
+  }
+
   if (archivo !== null && !esArchivo(archivo)) {
     return NextResponse.json(
       { error: "Elegí una foto JPG, PNG o WEBP de hasta 4 MB." },
