@@ -68,7 +68,7 @@
   - Listo cuando: no hay colores a mano, no hay secretos en el repositorio (`git grep`), ninguna ruta de `/api/admin/` responde sin sesión y las páginas del panel no se indexan.
   - Commit: `revisa marca y seguridad del panel`
 
-- [ ] **T13. Verificación y publicación.** `/verificar`, cargar `ADMIN_CLAVE`, `ADMIN_SECRETO` y el token de Blob en Vercel, redeploy y prueba desde el celular.
+- [x] **T13. Verificación y publicación.** `/verificar`, cargar `ADMIN_CLAVE`, `ADMIN_SECRETO` y el token de Blob en Vercel, redeploy y prueba desde el celular.
   - Listo cuando: `verificacion.md` está completo y cargaste una prenda real desde el celular que se ve en el catálogo publicado.
   - Commit: `verifica y publica la spec 005`
 
