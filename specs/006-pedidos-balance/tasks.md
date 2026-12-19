@@ -2,7 +2,7 @@
 
 ## Tarea 0
 
-- [ ] **T0. Documentos y consulta de la base** (solo lectura).
+- [x] **T0. Documentos y consulta de la base** (solo lectura).
   - Listo cuando: `05-DATOS.md`, `04-ARQUITECTURA.md`, `10-SEGURIDAD.md` y `memory.md` mencionan pedidos y balance en el panel; se anotó cómo se guarda `creado_en` (zona horaria), los estados que hay hoy en Neon y si `total` coincide con la suma de ítems. Vos leíste y aprobaste.
   - Commit: `actualiza la documentacion para pedidos y balance`
 
@@ -39,4 +39,3 @@
   - Commit: `revisa marca y seguridad de pedidos y balance`
 - [ ] **T11. Verificación y publicación.** Borrar pedidos de prueba en Neon, crear algunos nuevos y probar en el celular.
   - Commit: `verifica y publica la spec 006`
-  
