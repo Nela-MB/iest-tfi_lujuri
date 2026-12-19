@@ -12,7 +12,7 @@
   - Commit: `agrega los estados de pedido con tests`
 - [x] **T2. `periodos.js`** (R11). Test primero: hoy, 7 días, mes actual y todo en hora de Argentina, incluido el borde de medianoche.
   - Commit: `agrega los periodos del balance con tests`
-- [ ] **T3. `balance.js`** (R9, R10, R12 a R15). Test primero: solo estados que cuentan, ranking de 5, ventas por día y por mes, período vacío, centavos sin errores.
+- [X] **T3. `balance.js`** (R9, R10, R12 a R15). Test primero: solo estados que cuentan, ranking de 5, ventas por día y por mes, período vacío, centavos sin errores.
   - Commit: `agrega los calculos del balance con tests`
 
 ## Datos y API
