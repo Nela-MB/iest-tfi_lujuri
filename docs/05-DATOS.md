@@ -48,6 +48,20 @@
 
 > `precio_unitario` se copia de `productos` en el servidor al guardar el pedido, para que el historial no cambie si luego se modifica el precio.
 
+## Pedidos y balance en el panel
+
+Los pedidos son visibles solo dentro del panel privado. El historial muestra el pedido más nuevo primero, de a 20 por página, y permite filtrarlo por estado y abrir su detalle.
+
+- Estados previstos: `nuevo`, `confirmado`, `entregado` y `cancelado`.
+- La dueña puede cambiar el estado desde el detalle, con confirmación antes de guardar.
+- Neon tiene 8 pedidos confirmados por consulta manual; todos tienen el estado `nuevo` y se consideran pedidos de prueba.
+- `creado_en` se guarda en UTC en la base de datos, cuya zona confirmada es GMT. Para calcular «hoy» y «mes actual» se debe convertir de UTC a hora de Argentina (UTC-3), sin horario de verano.
+- El balance cuenta solo pedidos `confirmado` y `entregado`; no cuenta pedidos `nuevo` ni `cancelado`.
+- El balance puede agruparse por hoy, últimos 7 días, mes actual o todo. Los importes se calculan en centavos enteros.
+- La consulta manual confirmó que 0 pedidos tienen el `total` distinto de la suma de sus `pedido_items`. Si apareciera una diferencia nueva, el balance debe tomar los ítems y sus `precio_unitario`, no el total guardado.
+
+Los pedidos de prueba deben borrarse en Neon antes de usar el balance (spec 006, D6). Los pedidos no se pueden borrar desde el panel.
+
 Una prenda solo se elimina junto con sus variantes si no aparece en ninguna fila de `pedido_items`. Si ya aparece en un pedido, se conserva y se oculta del catálogo (`activo = FALSE`), sin modificar el historial. Al eliminar una prenda elegible, solo se borra su foto si está guardada en Vercel Blob; las fotos locales de `public/media/prendas/` nunca se borran desde el panel.
 
 ## Esquema SQL

@@ -17,7 +17,8 @@ iest-tfi_lujuri/
 │   ├── 002-pedido-whatsapp/
 │   ├── 003-consultas/
 │   ├── 004-quienes-somos/       ← spec · plan · tareas
-│   └── 005-panel-admin/         ← spec · plan · tareas
+│   ├── 005-panel-admin/         ← spec · plan · tareas
+│   └── 006-pedidos-balance/     ← spec · plan · tareas
 ├── .github/                     ← arnés del agente (VS Code)
 │   ├── copilot-instructions.md  ← instrucciones permanentes (equivale a CLAUDE.md)
 │   └── prompts/                 ← comandos: spec · clarificar · verificar (.prompt.md)
@@ -42,6 +43,10 @@ iest-tfi_lujuri/
 │   │   │   └── prenda/
 │   │   │       ├── nueva/page.js← carga una prenda nueva
 │   │   │       └── [id]/page.js ← edita prenda y variantes
+│   │   ├── pedidos/
+│   │   │   ├── page.js      ← historial y filtro por estado
+│   │   │   └── [id]/page.js ← detalle y cambio de estado
+│   │   └── balance/page.js  ← total vendido y prendas más vendidas
 │   │   └── api/
 │   │       ├── productos/route.js   ← lista de prendas (con filtros)
 │   │       ├── pedidos/route.js     ← valida, calcula el total, guarda y arma el enlace
@@ -52,7 +57,8 @@ iest-tfi_lujuri/
 │   │           ├── productos/route.js ← crea prendas
 │   │           ├── productos/[id]/route.js ← edita prendas
 │   │           ├── variantes/route.js ← crea variantes
-│   │           └── variantes/[id]/route.js ← edita o quita variantes
+│   │           ├── variantes/[id]/route.js ← edita o quita variantes
+│   │           └── pedidos/[id]/route.js ← cambia el estado de un pedido
 │   ├── components/
 │   │   ├── Encabezado.js        ← logo, menú y contador del pedido
 │   │   ├── PieDePagina.js       ← contacto, redes y entrega
@@ -76,7 +82,11 @@ iest-tfi_lujuri/
 │       ├── sesion.js            ← crea y verifica la sesión firmada
 │       ├── codigos.js           ← genera códigos como MUJ-009
 │       ├── fotos.js             ← sube y borra fotos en Vercel Blob
-│       └── admin.js             ← SQL del panel con parámetros
+│       ├── admin.js             ← SQL de prendas y variantes del panel
+│       ├── estadospedido.js     ← estados válidos y validación
+│       ├── periodos.js          ← rangos por hora de Argentina
+│       ├── balance.js           ← cálculos puros del balance
+│       └── pedidosadmin.js      ← SQL de pedidos y balance con parámetros
 ├── tests/                       ← tests automáticos con Vitest
 ├── db/
 │   ├── esquema.sql              ← creación de las tablas
@@ -138,6 +148,9 @@ iest-tfi_lujuri/
 | `/admin` | Lista y estado de todas las prendas | RF15 |
 | `/admin/prenda/nueva` | Carga de prenda, foto, talles, colores y stock | RF15 |
 | `/admin/prenda/[id]` | Edición de prenda, foto, talles, colores y stock | RF15 |
+| `/admin/pedidos` | Historial privado de pedidos, filtro por estado y paginación | spec 006 |
+| `/admin/pedidos/[id]` | Detalle privado y cambio confirmado de estado | spec 006 |
+| `/admin/balance` | Total vendido, ranking de prendas y ventas por período | spec 006 |
 
 ## Reglas de organización
 
@@ -145,5 +158,10 @@ iest-tfi_lujuri/
 - Solo `src/lib/db.js` abre la conexión con PostgreSQL y solo los módulos de `src/lib/` lo usan.
 - Los **componentes** no tienen colores escritos a mano: usan las variables de `globals.css`.
 - El **total del pedido** se calcula en `src/app/api/pedidos/route.js` con los precios de la base, nunca con los que manda el navegador.
+- Los pedidos y el balance usan módulos de `src/lib/`; las páginas y rutas de API no escriben SQL.
+- La API de cambio de estado valida la sesión antes de aceptar la operación.
+- Neon confirmó 8 pedidos, todos con estado `nuevo`; se consideran pedidos de prueba y deben borrarse antes de usar el balance.
+- `creado_en` se guarda en UTC (GMT). Los rangos de «hoy» y «mes actual» convierten a hora de Argentina (UTC-3, sin horario de verano); los últimos 7 días y «todo» deben usar la misma conversión para evitar desfases.
+- La consulta manual confirmó que 0 pedidos tienen el `total` distinto de la suma de sus `pedido_items`.
 - El **número de WhatsApp** no sale del servidor: la API devuelve el enlace ya armado.
 - Cada archivo tiene una sola responsabilidad: si un componente crece demasiado, se divide.

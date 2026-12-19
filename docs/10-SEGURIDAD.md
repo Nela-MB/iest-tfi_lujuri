@@ -31,6 +31,15 @@ WHATSAPP_NUMERO=+54XXXXXXXXXX
 - La clave única vive en `ADMIN_CLAVE`; nunca se envía al navegador ni se escribe en el código.
 - `ADMIN_SECRETO` firma una cookie `httpOnly`, `secure` y `sameSite=strict`, válida 8 horas.
 - Cada página del panel y cada ruta `/api/admin/` comprueba la sesión en el servidor.
+- El historial de pedidos, el detalle y el balance son privados y llevan `noindex`.
+- `/api/admin/pedidos/[id]` comprobará la sesión antes de cambiar un estado y responderá 401 si no es válida.
+- Solo se aceptarán `nuevo`, `confirmado`, `entregado` y `cancelado` como estados de pedido; cualquier otro valor se rechaza en el servidor.
+- El cambio de estado pedirá confirmación antes de guardarse y no permitirá borrar pedidos desde el panel.
+- Neon confirmó 8 pedidos, todos con estado `nuevo`; se consideran pedidos de prueba y deben borrarse antes de usar el balance.
+- `creado_en` se guarda en UTC (GMT). «Hoy» y «mes actual» se calculan convirtiendo de UTC a hora de Argentina (UTC-3, sin horario de verano).
+- La consulta manual confirmó que 0 pedidos tienen el `total` distinto de la suma de sus `pedido_items`.
+- El balance contará solo pedidos `confirmado` y `entregado`, con fechas calculadas en hora de Argentina.
+- Los totales del balance se calcularán en centavos enteros y partirán de los ítems si apareciera una diferencia con el total guardado.
 - Las fotos se validan en el servidor: solo JPG, PNG y WEBP, máximo 4 MB.
 - Las páginas del panel llevan `noindex` y no tienen enlace desde el menú público.
 - Los intentos repetidos de clave se limitan con una espera de 1 segundo por intento. En Vercel no se garantiza contar intentos entre ejecuciones, por lo que se recomienda una clave larga.

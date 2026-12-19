@@ -29,6 +29,10 @@
 | Acceso de administración con una sola clave | El panel necesita administración sin cuentas de clientas; usa clave y cookie firmada | `specs/005-panel-admin/spec.md` |
 | Solo se eliminan prendas que nunca aparecieron en pedidos; si ya aparecen, se conservan y se ocultan | Protege el historial de pedidos; las fotos solo se borran de Vercel Blob y nunca de `public/media/prendas/` | `specs/005-panel-admin/spec.md` |
 | Consultas de prendas en `src/lib/productos.js` | Un solo módulo usado por páginas y API; menos código y mejor SEO | `docs/CONSTITUCION.md` |
+| El balance cuenta solo `confirmado` y `entregado` | Distingue pedidos confirmados o cerrados de pedidos nuevos o cancelados | `specs/006-pedidos-balance/spec.md` |
+| El panel tiene historial de pedidos y balance | Permite a la dueña administrar estados y revisar ventas sin cuentas de clientas | `specs/006-pedidos-balance/spec.md` |
+| Los períodos del balance convierten UTC a hora de Argentina (UTC-3), sin horario de verano | `creado_en` se guarda en UTC (GMT); mantiene «hoy», 7 días y mes actual coherentes con el negocio | `specs/006-pedidos-balance/spec.md` |
+| Los importes del balance se calculan en centavos enteros | Evita errores de redondeo | `specs/006-pedidos-balance/spec.md` |
 | «Quedan pocas» con 1 a 3 unidades de stock total | Umbral simple y fácil de probar | `specs/001-catalogo/clarificacion.md` |
 | Las opciones «Sin stock» usan `var(--color-texto)` sobre gris para cumplir contraste AA | El texto de apoyo no alcanzaba el ratio mínimo sobre ese fondo | `src/components/SelectorTalleColor.module.css` |
 
@@ -47,6 +51,7 @@
 - [ ] Proyecto Next.js creado.
 - [x] Base de datos creada en Neon (5 tablas y 3 prendas de prueba).
 - [x] Catálogo y pedido por WhatsApp programados.
+- [ ] T0 de spec 006 pendiente de aprobación: Neon confirmó 8 pedidos, todos `nuevo` y considerados de prueba; `creado_en` usa UTC (GMT); 0 pedidos tienen el `total` distinto de la suma de sus ítems.
 - [ ] Contacto programado.
 - [ ] Sitio publicado en Vercel.
 
