@@ -51,7 +51,7 @@
 - [ ] Proyecto Next.js creado.
 - [x] Base de datos creada en Neon (5 tablas y 3 prendas de prueba).
 - [x] Catálogo y pedido por WhatsApp programados.
-- [ ] T0 de spec 006 pendiente de aprobación: Neon confirmó 8 pedidos, todos `nuevo` y considerados de prueba; `creado_en` usa UTC (GMT); 0 pedidos tienen el `total` distinto de la suma de sus ítems.
+- [x] T0 de spec 006 completado: Neon confirmó 8 pedidos, todos `nuevo` y considerados de prueba; `creado_en` usa UTC (GMT); 0 pedidos tienen el `total` distinto de la suma de sus ítems.
 - [ ] Contacto programado.
 - [ ] Sitio publicado en Vercel.
 
