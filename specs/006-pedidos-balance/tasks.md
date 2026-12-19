@@ -8,7 +8,7 @@
 
 ## Lógica con tests
 
-- [ ] **T1. `estadospedido.js`** (R4). Test primero: acepta los cuatro estados; rechaza vacío, otro texto, mayúsculas distintas y tipos raros.
+- [x] **T1. `estadospedido.js`** (R4). Test primero: acepta los cuatro estados; rechaza vacío, otro texto, mayúsculas distintas y tipos raros.
   - Commit: `agrega los estados de pedido con tests`
 - [ ] **T2. `periodos.js`** (R11). Test primero: hoy, 7 días, mes actual y todo en hora de Argentina, incluido el borde de medianoche.
   - Commit: `agrega los periodos del balance con tests`
