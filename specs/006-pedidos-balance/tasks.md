@@ -17,7 +17,7 @@
 
 ## Datos y API
 
-- [ ] **T4. `pedidosadmin.js`** (R1 a R3, R5, R7, R8, R17). Todo con parámetros; probado a mano.
+- [x] **T4. `pedidosadmin.js`** (R1 a R3, R5, R7, R8, R17). Todo con parámetros; probado a mano.
   - Commit: `crea el modulo sql de pedidos del panel`
 - [ ] **T5. API `PATCH /api/admin/pedidos/[id]`** (R4 a R6, R16, R20). 401 sin sesión, estado inválido rechazado, mensajes amables.
   - Commit: `crea la api de estado de pedidos`
